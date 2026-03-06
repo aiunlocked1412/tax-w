@@ -67,6 +67,15 @@ Fork repo นี้ แล้วเปิด GitHub Pages จาก branch `main
 - Google Fonts: Inter, Sarabun
 - ไม่มี build step, ไม่มี dependencies, ไม่มี backend
 
+## Credits
+
+สร้างโดย **AI Unlocked**
+
+- 🌐 เว็บไซต์: [aiunlockinnovations.com](https://www.aiunlockinnovations.com/)
+- 📚 คอร์สออนไลน์: [aiunlock.co](https://aiunlock.co/)
+- 📘 เพจ Facebook: [AI Unlocked VIP](https://www.facebook.com/aiunlockedvip)
+- 📺 ช่อง YouTube สอน AI: [AIUnlocked168](https://www.youtube.com/@AIUnlocked168)
+
 ## License
 
 MIT
