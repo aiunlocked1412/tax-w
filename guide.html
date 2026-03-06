@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>คู่มือใช้งาน — Unlock TaxManager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  theme: { extend: { colors: { "primary": "#137fec", "background-light": "#f6f7f8" }, fontFamily: { "display": ["Inter","sans-serif"] } } }
+}
+</script>
+<style>
+body { font-family: 'Inter', sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.prose h2 { font-family: 'Sarabun', sans-serif; }
+</style>
+</head>
+<body class="bg-background-light text-slate-900">
+<div class="relative flex min-h-screen flex-col">
+
+<!-- Header -->
+<header class="border-b border-slate-200 bg-white px-6 py-3 lg:px-10">
+  <div class="flex items-center justify-between max-w-[900px] mx-auto">
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="text-primary"><span class="material-symbols-outlined text-3xl">account_balance_wallet</span></div>
+      <div>
+        <h2 class="text-lg font-bold tracking-tight leading-none">Unlock TaxManager</h2>
+        <p class="text-xs text-slate-400">หนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ)</p>
+      </div>
+    </a>
+    <a href="index.html" class="flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+      <span class="material-symbols-outlined text-lg">arrow_back</span>
+      กลับหน้าหลัก
+    </a>
+  </div>
+</header>
+
+<main class="mx-auto w-full max-w-[900px] px-6 py-10 lg:px-10">
+
+  <h1 class="text-3xl font-black tracking-tight mb-2">คู่มือใช้งาน</h1>
+  <p class="text-slate-500 mb-10">วิธีใช้ Unlock TaxManager สร้างใบหัก ณ ที่จ่าย (50 ทวิ) แบบง่ายๆ</p>
+
+  <!-- TOC -->
+  <div class="bg-white rounded-xl border border-slate-200 p-6 mb-10 shadow-sm">
+    <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-3">สารบัญ</h3>
+    <ol class="space-y-2 text-sm">
+      <li><a href="#overview" class="text-primary hover:underline">1. ภาพรวมของโปรแกรม</a></li>
+      <li><a href="#payer" class="text-primary hover:underline">2. กรอกข้อมูลผู้จ่ายเงิน + บันทึกบริษัท</a></li>
+      <li><a href="#payee" class="text-primary hover:underline">3. กรอกข้อมูลผู้ถูกหักภาษี</a></li>
+      <li><a href="#transaction" class="text-primary hover:underline">4. รายละเอียดการจ่ายเงิน</a></li>
+      <li><a href="#stamp" class="text-primary hover:underline">5. ตราปั๊มบริษัท</a></li>
+      <li><a href="#preview" class="text-primary hover:underline">6. ดูตัวอย่าง (Live Preview)</a></li>
+      <li><a href="#print" class="text-primary hover:underline">7. พิมพ์ / บันทึก PDF</a></li>
+      <li><a href="#tips" class="text-primary hover:underline">8. เคล็ดลับ & FAQ</a></li>
+    </ol>
+  </div>
+
+  <div class="space-y-12">
+
+    <!-- 1. Overview -->
+    <section id="overview">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-white font-bold text-sm">1</span>
+        <h2 class="text-xl font-bold" style="font-family:'Sarabun',sans-serif;">ภาพรวมของโปรแกรม</h2>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p>Unlock TaxManager เป็นเว็บแอปสำหรับสร้าง <b>หนังสือรับรองการหักภาษี ณ ที่จ่าย (ใบ 50 ทวิ)</b> ตามรูปแบบกรมสรรพากร</p>
+        <p>หน้าจอแบ่งเป็น 2 ส่วน:</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li><b>ซ้าย</b> — ฟอร์มกรอกข้อมูล (ผู้จ่าย, ผู้รับ, รายละเอียด, ลายเซ็น)</li>
+          <li><b>ขวา</b> — Live Preview ใบ 50 ทวิ อัปเดตทันทีตามที่กรอก</li>
+        </ul>
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-3">
+          <p class="font-semibold text-primary mb-1">ทำงานออฟไลน์ได้!</p>
+          <p>โปรแกรมทำงานในเบราว์เซอร์ ไม่ต้องติดตั้ง ไม่ส่งข้อมูลออกจากเครื่อง ข้อมูลบริษัทที่บันทึกจะเก็บไว้ใน localStorage ของเบราว์เซอร์</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Payer -->
+    <section id="payer">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-white font-bold text-sm">2</span>
+        <h2 class="text-xl font-bold" style="font-family:'Sarabun',sans-serif;">กรอกข้อมูลผู้จ่ายเงิน + บันทึกบริษัท</h2>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p>ส่วน <b>"Payer (ผู้จ่ายเงิน)"</b> ประกอบด้วย:</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li><b>ชื่อผู้จ่ายเงิน</b> — ชื่อบริษัท/ร้านค้า</li>
+          <li><b>เลขผู้เสียภาษี</b> — 13 หลัก (จะ auto-format เป็น X-XXXX-XXXXX-XX-X)</li>
+          <li><b>สาขา</b> — เช่น สำนักงานใหญ่ หรือ 00001</li>
+          <li><b>ที่อยู่</b> — ที่อยู่ตามทะเบียนภาษี</li>
+        </ul>
+
+        <h4 class="font-bold text-slate-900 pt-3">การบันทึกบริษัท (ใช้ซ้ำได้)</h4>
+        <p>ด้านบนของการ์ด Payer มีเครื่องมือจัดการบริษัท:</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
+          <div class="bg-slate-50 rounded-lg p-3 border border-slate-100">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="material-symbols-outlined text-primary text-base">bookmark_add</span>
+              <span class="font-semibold text-xs">บันทึก</span>
+            </div>
+            <p class="text-xs text-slate-500">กรอกข้อมูลครบแล้วกดปุ่มนี้ จะบันทึกชื่อ, เลขภาษี, สาขา, ที่อยู่, ชื่อผู้ลงนาม, ตราปั๊ม ทั้งหมด</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3 border border-slate-100">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="material-symbols-outlined text-primary text-base">list</span>
+              <span class="font-semibold text-xs">เลือกบริษัท</span>
+            </div>
+            <p class="text-xs text-slate-500">Dropdown เลือกบริษัทที่บันทึกไว้ ข้อมูลจะเติมให้อัตโนมัติทั้งหมดรวมตราปั๊ม</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3 border border-slate-100">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="material-symbols-outlined text-red-500 text-base">delete</span>
+              <span class="font-semibold text-xs">ลบ</span>
+            </div>
+            <p class="text-xs text-slate-500">เลือกบริษัทจาก dropdown แล้วกดปุ่มลบ จะถูกลบออกจากรายการ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Payee -->
+    <section id="payee">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-white font-bold text-sm">3</span>
+        <h2 class="text-xl font-bold" style="font-family:'Sarabun',sans-serif;">กรอกข้อมูลผู้ถูกหักภาษี</h2>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p>ส่วน <b>"Payee (ผู้ถูกหักภาษี)"</b> คือข้อมูลของคนที่ถูกหักภาษี:</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li><b>ชื่อผู้รับเงิน</b> — ชื่อบุคคลหรือนิติบุคคล</li>
+          <li><b>เลขผู้เสียภาษี</b> — เลขบัตรประชาชน 13 หลัก หรือเลขทะเบียนนิติบุคคล</li>
+          <li><b>ประเภทผู้รับ</b> — บุคคลธรรมดา หรือ นิติบุคคล</li>
+          <li><b>ที่อยู่</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Transaction -->
+    <section id="transaction">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-white font-bold text-sm">4</span>
+        <h2 class="text-xl font-bold" style="font-family:'Sarabun',sans-serif;">รายละเอียดการจ่ายเงิน</h2>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
+        <ul class="list-disc pl-6 space-y-2">
+          <li><b>แบบยื่น ภ.ง.ด.</b> — เลือกประเภทแบบยื่น (ภ.ง.ด.1ก, 2, 3, 53 ฯลฯ)</li>
+          <li><b>วันที่จ่าย</b> — วันที่จ่ายเงิน</li>
+          <li><b>ประเภทเงินได้</b> — เลือกแถวที่จะเติมในตาราง ใบ 50 ทวิ:
+            <div class="mt-2 overflow-x-auto">
+              <table class="text-xs border-collapse w-full">
+                <thead><tr class="bg-slate-100"><th class="border border-slate-200 px-3 py-1.5 text-left">ประเภท</th><th class="border border-slate-200 px-3 py-1.5">แถว</th><th class="border border-slate-200 px-3 py-1.5">อัตราภาษีเริ่มต้น</th></tr></thead>
+                <tbody>
+                  <tr><td class="border border-slate-200 px-3 py-1.5">เงินเดือน ค่าจ้าง โบนัส ม.40(1)</td><td class="border border-slate-200 px-3 py-1.5 text-center">1</td><td class="border border-slate-200 px-3 py-1.5 text-center">5%</td></tr>
+                  <tr><td class="border border-slate-200 px-3 py-1.5">ค่าธรรมเนียม ค่านายหน้า ม.40(2)</td><td class="border border-slate-200 px-3 py-1.5 text-center">2</td><td class="border border-slate-200 px-3 py-1.5 text-center">3%</td></tr>
+                  <tr><td class="border border-slate-200 px-3 py-1.5">ค่าลิขสิทธิ์ ม.40(3)</td><td class="border border-slate-200 px-3 py-1.5 text-center">3</td><td class="border border-slate-200 px-3 py-1.5 text-center">3%</td></tr>
+                  <tr><td class="border border-slate-200 px-3 py-1.5">ดอกเบี้ย / เงินปันผล ม.40(4)</td><td class="border border-slate-200 px-3 py-1.5 text-center">4</td><td class="border border-slate-200 px-3 py-1.5 text-center">3%</td></tr>
+                  <tr><td class="border border-slate-200 px-3 py-1.5">ม.3 เตรส (จ้างทำของ/บริการ/เช่า/ขนส่ง/โฆษณา)</td><td class="border border-slate-200 px-3 py-1.5 text-center">5</td><td class="border border-slate-200 px-3 py-1.5 text-center">3%</td></tr>
+                  <tr><td class="border border-slate-200 px-3 py-1.5">อื่น ๆ (ระบุ)</td><td class="border border-slate-200 px-3 py-1.5 text-center">6</td><td class="border border-slate-200 px-3 py-1.5 text-center">3%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li><b>รายละเอียด/ระบุประเภท</b> — ข้อความที่จะแสดงต่อท้ายแถว "อื่น ๆ" เช่น "ค่าบริการ"</li>
+          <li><b>จำนวนเงินที่จ่าย</b> — ยอดที่จ่ายจริง</li>
+          <li><b>อัตราภาษี (%)</b> — จะเปลี่ยนอัตโนมัติตามประเภทเงินได้ แก้ไขเองได้</li>
+          <li><b>ภาษีที่หัก</b> — คำนวณอัตโนมัติ (จำนวนเงิน x อัตราภาษี) หรือพิมพ์ตัวเลขเองได้ถ้าต้องการ</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Stamp -->
+    <section id="stamp">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-white font-bold text-sm">5</span>
+        <h2 class="text-xl font-bold" style="font-family:'Sarabun',sans-serif;">ตราปั๊มบริษัท</h2>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p>ในส่วน <b>"Signature & Options"</b> มีช่องอัปโหลดตราปั๊ม:</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li>คลิกที่กรอบเส้นประเพื่อเลือกไฟล์ภาพ</li>
+          <li>แนะนำใช้ <b>PNG พื้นหลังโปร่งใส</b> จะสวยที่สุด</li>
+          <li>ตราปั๊มจะแสดงใน Preview ตรงคอลัมน์กลาง (ระหว่างคำเตือนกับลายเซ็น)</li>
+          <li>เมื่อ <b>บันทึกบริษัท</b> ตราปั๊มจะถูกเก็บไว้ด้วย โหลดมาใช้ซ้ำได้</li>
+          <li>กดปุ่ม <span class="text-red-500 font-medium">"ลบตราปั๊ม"</span> เพื่อเอาออก</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Preview -->
+    <section id="preview">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-white font-bold text-sm">6</span>
+        <h2 class="text-xl font-bold" style="font-family:'Sarabun',sans-serif;">ดูตัวอย่าง (Live Preview)</h2>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p>คอลัมน์ขวาจะแสดง <b>ใบ 50 ทวิ</b> แบบ real-time ตามข้อมูลที่กรอก ประกอบด้วย:</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li>หัวเรื่อง + เล่มที่ / เลขที่</li>
+          <li>ข้อมูลผู้จ่ายเงิน + เลขภาษี (แบบช่องตัวเลข)</li>
+          <li>ข้อมูลผู้ถูกหักภาษี + เลขภาษี</li>
+          <li>Checkbox ภ.ง.ด. (ติ๊กอัตโนมัติตามที่เลือก)</li>
+          <li>ตารางเงินได้ 6 แถว (เน้นสีแถวที่มีข้อมูล)</li>
+          <li>ยอดรวม + ตัวอักษรภาษาไทย (เช่น "หนึ่งร้อยเก้าสิบแปดบาทเจ็ดสิบสองสตางค์")</li>
+          <li>ตราปั๊ม + ลายเซ็น</li>
+        </ul>
+        <p>วันที่จะแสดงเป็น <b>พุทธศักราช</b> อัตโนมัติ (เช่น 5/3/2569)</p>
+      </div>
+    </section>
+
+    <!-- 7. Print -->
+    <section id="print">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-white font-bold text-sm">7</span>
+        <h2 class="text-xl font-bold" style="font-family:'Sarabun',sans-serif;">พิมพ์ / บันทึก PDF</h2>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p>กดปุ่ม <b>"Print / Save PDF"</b> จะเปิดหน้า Print ของเบราว์เซอร์:</p>
+        <ol class="list-decimal pl-6 space-y-2">
+          <li>เลือก <b>Destination: "Save as PDF"</b> (หรือเลือกเครื่องพิมพ์ถ้าต้องการพิมพ์จริง)</li>
+          <li>ตรวจสอบว่า <b>Layout: Portrait</b> และ <b>Paper size: A4</b></li>
+          <li>เปิด <b>"More settings"</b> แล้วตั้ง Margins เป็น <b>"Default"</b> หรือ <b>"Minimum"</b></li>
+          <li>เปิด <b>"Background graphics"</b> ถ้าต้องการให้สีพื้นหลังแถวที่เน้นแสดงใน PDF</li>
+          <li>กด <b>Save / Print</b></li>
+        </ol>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mt-3">
+          <p class="font-semibold text-amber-700 mb-1">Tip: PDF คุณภาพดีที่สุด</p>
+          <p>วิธี Print ของเบราว์เซอร์จะได้ PDF ที่ตัวอักษรเป็น vector (คมชัดเมื่อ zoom) ไม่ใช่ screenshot</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Tips -->
+    <section id="tips">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-white font-bold text-sm">8</span>
+        <h2 class="text-xl font-bold" style="font-family:'Sarabun',sans-serif;">เคล็ดลับ & FAQ</h2>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4 text-sm text-slate-700 leading-relaxed">
+
+        <div>
+          <h4 class="font-bold text-slate-900">ปุ่ม "เคลียร์ฟอร์ม" ทำอะไร?</h4>
+          <p>ล้างข้อมูลทุกช่องรวมตราปั๊ม เหลือแค่ค่าเริ่มต้น (วันที่วันนี้, ภ.ง.ด.3, อัตรา 3%) ใช้เมื่อต้องการเริ่มกรอกใหม่</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900">ช่อง "ภาษีที่หัก" คำนวณอัตโนมัติแต่ตัวเลขไม่ตรง?</h4>
+          <p>พิมพ์ตัวเลขภาษีที่ต้องการลงในช่อง "ภาษีที่หัก" โดยตรงได้เลย ระบบจะใช้ค่าที่พิมพ์แทนการคำนวณอัตโนมัติ เมื่อแก้ "จำนวนเงิน" หรือ "อัตราภาษี" จะกลับไปใช้ auto อีกครั้ง</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900">เลขภาษี 13 หลักใส่ขีดเองได้ไหม?</h4>
+          <p>ได้ ระบบจะ auto-format ให้เป็น X-XXXX-XXXXX-XX-X ไม่ว่าจะพิมพ์แบบมีขีดหรือไม่มีก็ได้</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900">ข้อมูลบริษัทเก็บไว้ที่ไหน?</h4>
+          <p>เก็บใน <b>localStorage</b> ของเบราว์เซอร์บนเครื่องของคุณ ไม่ส่งข้อมูลไปไหน ถ้าล้าง Browser Data ข้อมูลจะหายไป</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900">ใช้บนมือถือได้ไหม?</h4>
+          <p>ได้ แต่แนะนำใช้บนคอมพิวเตอร์หรือแท็บเล็ตจะสะดวกกว่า เพราะหน้าจอจะแสดงฟอร์มและ Preview พร้อมกัน</p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Back button -->
+  <div class="mt-12 text-center">
+    <a href="index.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+      <span class="material-symbols-outlined">arrow_back</span>
+      กลับหน้าสร้างใบหัก ณ ที่จ่าย
+    </a>
+  </div>
+
+</main>
+</div>
+</body>
+</html>
